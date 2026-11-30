@@ -57,6 +57,7 @@ jobs:
               'docker/setup-buildx-action',
               'softprops/action-gh-release',
               'peter-evans/create-pull-request',
+              'AndreasAugustin/actions-template-sync',
           ]
 
           def fetch_latest_tag(repo: str):
