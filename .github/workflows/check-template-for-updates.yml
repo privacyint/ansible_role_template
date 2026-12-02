@@ -5,7 +5,7 @@
 on:
   # cronjob trigger
   schedule:
-  - cron: "0 3 * * 0"  # every Sunday at 03:00 UTC
+    - cron: "0 3 * * 0"  # every Sunday at 03:00 UTC
   # manual trigger
   workflow_dispatch:
 
