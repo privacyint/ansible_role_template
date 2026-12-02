@@ -34,6 +34,7 @@ jobs:
         uses: AndreasAugustin/actions-template-sync@6e1d0089686f8940604fc15baae62367bf6ee860  # v2.6.0
         with:
           source_repo_path: privacyint/ansible_role_template
+          source_branch: master
           target_gh_token: ${{ secrets.WORKFLOW_PR_TOKEN }}
           pr_labels: template-sync
           # Optional release-based sync:
