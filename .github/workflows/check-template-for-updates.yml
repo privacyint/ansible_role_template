@@ -33,6 +33,7 @@ jobs:
         with:
           source_repo_path: https://github.com/privacyint/ansible_role_template
           upstream_branch: master
+          target_gh_token: ${{ secrets.WORKFLOW_PR_TOKEN }}
           pr_labels: template-sync
           # Optional release-based sync:
           # is_sync_to_latest_semver: true
