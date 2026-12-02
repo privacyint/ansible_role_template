@@ -1,5 +1,7 @@
 # File: .github/workflows/check-template-for-updates.yml
 
+---
+
 on:
   # cronjob trigger
   schedule:
