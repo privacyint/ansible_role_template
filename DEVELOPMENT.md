@@ -200,6 +200,11 @@ repository default branch before opening the PR so the update lands on the right
 specific dependency or action being bumped. The PR description includes the upstream tag and the target commit link so a
 human reviewer can inspect exactly what has changed before merging.
 
-The workflows expect a `BUMP_PR_TOKEN` repository secret to exist so `peter-evans/create-pull-request` can open the PRs.
-This keeps updates reviewable, reduces the risk of merging an unexpected upstream change, and makes it easier to approve
-or reject a single dependency bump without coupling it to unrelated updates.
+The workflows expect a `WORKFLOW_PR_TOKEN` repository secret so they can open pull requests. The template sync workflow
+also uses this token via `target_gh_token`, allowing its pull requests to trigger CI and to include updates to workflow
+files.
+
+Configure it as a GitHub App token or personal access token with the required repository write permissions; a personal
+access token must also have the `workflow` scope to update workflow files. This keeps updates reviewable, reduces the risk
+of merging an unexpected upstream change, and makes it easier to approve or reject a single dependency bump without
+coupling it to unrelated updates.

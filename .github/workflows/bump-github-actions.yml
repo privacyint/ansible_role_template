@@ -57,6 +57,7 @@ jobs:
               'docker/setup-buildx-action',
               'softprops/action-gh-release',
               'peter-evans/create-pull-request',
+              'AndreasAugustin/actions-template-sync',
           ]
 
           def fetch_latest_tag(repo: str):
@@ -178,7 +179,7 @@ jobs:
       - name: Propose workflow update
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1  # v8.1.1
         with:
-          token: ${{ secrets.BUMP_PR_TOKEN }}
+          token: ${{ secrets.WORKFLOW_PR_TOKEN }}
           base: ${{ needs.detect-updates.outputs.base_branch }}
           branch: chore/bump-${{ matrix.item.name }}
           delete-branch: true
